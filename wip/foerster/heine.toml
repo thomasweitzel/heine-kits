@@ -1,0 +1,26 @@
+[i18n]
+default_locale = "en"
+
+[i18n.locales.en]
+direction = "ltr"
+
+[site]
+base_path = "/"
+
+[collections.notes]
+order = "title-asc"
+
+[search.notes]
+collections = ["notes"]
+path = "search/notes.json"
+
+[markdown]
+extensions = ["tables", "strikethrough", "footnotes"]
+math = "katex"
+
+[markdown.highlighting]
+stylesheet = "css/highlighting.css"
+
+[markdown.highlighting.theme]
+light = "github-light-default"
+dark = "ayu-dark"

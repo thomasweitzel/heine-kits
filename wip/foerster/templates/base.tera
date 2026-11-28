@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="{{ locale.code }}" dir="{{ locale.direction }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} · Foerster</title>
+  {% set favicon = asset(id="assets/favicon.svg") %}
+  <link rel="icon" href="{{ favicon.url }}" type="image/svg+xml">
+  {% set style = asset(id="assets/css/foerster.css") %}
+  <link rel="stylesheet" href="{{ style.url }}">
+  {% set katex = asset(id="assets/katex/katex.css") %}
+  <link rel="stylesheet" href="{{ katex.url }}">
+  <link rel="stylesheet" href="{{ highlight_css() }}">
+  {% set script = asset(id="assets/js/search.js") %}
+  <script src="{{ script.url }}" defer></script>
+  {% set dialog_script = asset(id="assets/js/search-dialog.js") %}
+  <script src="{{ dialog_script.url }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">{{ t(id="skip-content") }}</a>
+  {% set home = page(id="index") %}
+  {% set index = search(name="notes") %}
+  <header class="site-header">
+    {% if page.id != "index" %}
+      <a href="{{ home.url }}">‹ {{ t(id="home") }}</a>
+    {% elif pagination and pagination.page_number > 1 %}
+      <a href="{{ home.url }}">‹ {{ t(id="home") }}</a>
+    {% endif %}
+    <button type="button" class="search-trigger" data-search-open aria-keyshortcuts="Control+K Meta+K" hidden>{{ t(id="search") }} <kbd>Ctrl/⌘ K</kbd></button>
+    <noscript><span class="search-unavailable">{{ t(id="search-requires-js") }}</span></noscript>
+  </header>
+  <main id="main" class="layout">{% block main %}{% endblock %}</main>
+  <dialog class="search-dialog" data-search aria-labelledby="search-title">
+    <div class="search-header"><h2 id="search-title">{{ t(id="search") }}</h2><button type="button" data-search-close aria-label="{{ t(id="search-close") }}">×</button></div>
+    <form class="search-form" data-search-url="{{ index.url }}" data-results-per-page="10"
+      data-loading="{{ t(id="search-loading") }}" data-no-results="{{ t(id="search-empty") }}"
+      data-failure="{{ t(id="search-error") }}" data-draft-marker="{{ t(id="draft-marker") }}"
+      data-results-zero="{{ t(id="search-count", attribute="zero", count="__count__") }}"
+      data-results-one="{{ t(id="search-count", attribute="one", count="__count__") }}"
+      data-results-two="{{ t(id="search-count", attribute="two", count="__count__") }}"
+      data-results-few="{{ t(id="search-count", attribute="few", count="__count__") }}"
+      data-results-many="{{ t(id="search-count", attribute="many", count="__count__") }}"
+      data-results-other="{{ t(id="search-count", attribute="other", count="__count__") }}">
+      <label for="search-input">{{ t(id="search-prompt") }}</label>
+      <input id="search-input" name="q" type="search" dir="auto" autocomplete="off">
+    </form>
+    <p class="search-status" role="status" aria-live="polite"></p>
+    <ol class="search-results"></ol>
+    <nav class="pagination search-pagination" aria-label="{{ t(id="search-pages") }}" hidden></nav>
+  </dialog>
+</body>
+</html>

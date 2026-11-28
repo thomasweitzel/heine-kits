@@ -1,0 +1,5 @@
+title = "Small observations"
+summary = "A small example can reveal the shape of a larger idea."
+
+[content]
+main = "observations.md"

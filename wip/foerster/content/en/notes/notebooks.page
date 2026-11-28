@@ -1,0 +1,5 @@
+title = "A notebook is a conversation"
+summary = "Notes become useful when they connect ideas across time."
+
+[content]
+main = "notebooks.md"

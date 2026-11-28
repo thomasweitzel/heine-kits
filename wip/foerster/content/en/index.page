@@ -1,0 +1,9 @@
+template = "home.tera"
+title = "Foerster"
+
+[content]
+main = "index.md"
+
+[pagination]
+collection = "notes"
+per_page = 10

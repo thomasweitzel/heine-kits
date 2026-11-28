@@ -1,0 +1,32 @@
+{% extends "base.tera" %}
+{% block main %}
+<article class="document">
+  <h1>{{ page.title }}</h1>
+  {{ page.content.main | markdown }}
+  <h2 id="notes">{{ t(id="notes-label") }}</h2>
+  {% for note in pagination.pages %}
+    {% if note.summary %}
+    <details class="note-preview">
+      <summary>{{ note.title }} <a class="note-id" href="{{ note.url }}">[{{ note.id }}]</a></summary>
+      <p>{{ note.summary }}</p>
+      <p><a href="{{ note.url }}">{{ t(id="read-note") }} →</a></p>
+    </details>
+    {% else %}
+    <p class="note-preview"><a href="{{ note.url }}">{{ note.title }}</a> <a class="note-id" href="{{ note.url }}">[{{ note.id }}]</a></p>
+    {% endif %}
+  {% endfor %}
+  {% if pagination.page_count > 1 %}
+  <nav class="pagination" aria-label="{{ t(id="notes-pagination") }}">
+    {% for item in pagination.navigation %}
+      {% if item.kind == "gap" %}<span aria-hidden="true">…</span>
+      {% elif item.current %}<span aria-current="page">{{ item.page_number }}</span>
+      {% else %}<a href="{{ item.url }}">{{ item.page_number }}</a>{% endif %}
+    {% endfor %}
+  </nav>
+  {% endif %}
+</article>
+<nav class="contents" aria-label="{{ t(id="contents") }}">
+  <h2>{{ t(id="contents") }}</h2>
+  <ul><li><a href="#notes">{{ t(id="notes-label") }}</a></li></ul>
+</nav>
+{% endblock %}
