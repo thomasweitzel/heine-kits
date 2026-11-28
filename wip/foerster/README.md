@@ -10,9 +10,9 @@ technical and mathematical notes that readers may explore in different orders.
 The example notes demonstrate the structure; they are starting points for a
 site's own content.
 
-Foerster is a work in progress, not yet a kit. It uses Heine's current features
-and does not attempt to reproduce every feature of Forester. Once the site and
-its presentation are ready, the reusable parts can be extracted into a kit.
+This directory contains the independent site used to develop Foerster. The
+reusable [Foerster kit](../../kits/foerster/) is maintained separately within
+this repository. Neither attempts to reproduce every feature of Forester.
 
 ## Build and preview
 
@@ -63,8 +63,8 @@ published note needs a title, summary, publication time, and author for the
 Atom feed. The directory descriptor supplies the author by default; replace
 it with your own name. Follow the existing `.page` files for the publication
 time format. The example publication times are illustrative. Draft notes can
-be marked `draft = true` while being written; when previewed with `heine serve
---drafts`, they also need those feed fields.
+be marked `draft = true` while being written; when previewed with
+`heine serve --root wip/foerster --drafts`, they also need those feed fields.
 The home page shows each note's summary in an expandable section; the full
 Markdown is rendered on its own page. This keeps footnote identifiers and
 other page-specific Markdown relationships in the document that owns them.

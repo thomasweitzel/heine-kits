@@ -5,6 +5,7 @@ provides templates and presentation resources that another site can install
 and adapt. Its reference site shows the structure and configuration the kit
 expects.
 
+Kits maintained in this repository live in ordinary directories under `kits/`.
 Community kits remain in their authors' repositories. To propose one, add that
 repository under `kits/` as a Git submodule and open a pull request here. The
 catalog records a particular commit; the author continues to maintain the kit
@@ -14,9 +15,9 @@ public Git service.
 The collection is in its early stages. The conventions below are a starting
 point for review and may be refined as kits are submitted.
 
-## Prepare a kit
+## Prepare a community kit
 
-Before submitting, provide:
+Before submitting a community kit, provide:
 
 - A public Git repository with the kit at its root. Its directory name in this
   collection must match `name` in `kit.toml`.
@@ -63,7 +64,7 @@ Heine's `--allow-external-renderers` flag when building. Check the rendered
 pages and the demo at narrow and wide viewport sizes, and check each supported
 color scheme. Confirm that links, navigation, and documented features work.
 
-## Submit and update a kit
+## Submit and update a community kit
 
 1. Publish the kit and its reference site in your Git repository, then publish
    the demo.

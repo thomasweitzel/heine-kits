@@ -8,10 +8,10 @@ described in [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Goal
 
-After a kit's initial submission, its owner maintains the kit in its own
-repository. The collection automatically discovers published updates and
-records them without asking the owner to submit another pull request. Each
-collection revision still records an exact commit for every included kit.
+After a community kit's initial submission, its owner maintains the kit in
+their own repository. The collection automatically discovers published updates
+and records them without asking the owner to submit another pull request. Each
+collection revision still records an exact commit for every community kit.
 
 The kit owner is responsible for reviewing and maintaining the kit, including
 its reference site, demo, screenshot, and compatibility declaration. The
