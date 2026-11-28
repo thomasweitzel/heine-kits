@@ -5,14 +5,18 @@
   {{ page.content.main | markdown }}
   <h2 id="notes">{{ t(id="notes-label") }}</h2>
   {% for note in pagination.pages %}
+    {% set note_id = note.dir | replace(from="notes/", to="") %}
     {% if note.summary %}
+    <div class="note-entry">
     <details class="note-preview">
-      <summary>{{ note.title }} <a class="note-id" href="{{ note.url }}">[{{ note.id }}]</a></summary>
+      <summary>{{ note.title }}</summary>
       <p>{{ note.summary }}</p>
       <p><a href="{{ note.url }}">{{ t(id="read-note") }} →</a></p>
     </details>
+    <a class="note-id" href="{{ note.url }}" aria-label="{{ t(id="note-id-link", title=note.title, id_value=note_id) | escape }}">[{{ note_id }}]</a>
+    </div>
     {% else %}
-    <p class="note-preview"><a href="{{ note.url }}">{{ note.title }}</a> <a class="note-id" href="{{ note.url }}">[{{ note.id }}]</a></p>
+    <p class="note-preview"><a href="{{ note.url }}">{{ note.title }}</a> <a class="note-id" href="{{ note.url }}" aria-label="{{ t(id="note-id-link", title=note.title, id_value=note_id) | escape }}">[{{ note_id }}]</a></p>
     {% endif %}
   {% endfor %}
   {% if pagination.page_count > 1 %}
@@ -24,6 +28,8 @@
     {% endfor %}
   </nav>
   {% endif %}
+  {% set notes_feed = feed(name="notes") %}
+  <p><a href="{{ notes_feed.url }}">{{ t(id="notes-feed-subscribe") }}</a></p>
 </article>
 <nav class="contents" aria-label="{{ t(id="contents") }}">
   <h2>{{ t(id="contents") }}</h2>

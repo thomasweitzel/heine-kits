@@ -1,5 +1,6 @@
 template = "home.tera"
 title = "Foerster"
+description = "A small notebook of connected ideas."
 
 [content]
 main = "index.md"

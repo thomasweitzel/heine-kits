@@ -8,6 +8,6 @@ that does not. Write down what distinguishes them.
 
 ## Return later
 
-A [notebook](page:notes/notebooks) lets those questions stay useful after the
-book is closed. A [small observation](page:notes/observations) can be enough
+A [notebook](page:notes/KK7GB/index) lets those questions stay useful after the
+book is closed. A [small observation](page:notes/B7T3Q/index) can be enough
 to start the next visit.

@@ -1,6 +1,7 @@
 [pages]
 template = "note.tera"
 collections = ["notes"]
+authors = ["Thomas Weitzel"]
 
 [pages.toc]
 content = "main"

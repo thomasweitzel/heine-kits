@@ -1,5 +1,6 @@
 title = "A notebook is a conversation"
 summary = "Notes become useful when they connect ideas across time."
+published = 2026-11-26T12:00:00
 
 [content]
-main = "notebooks.md"
+main = "index.md"

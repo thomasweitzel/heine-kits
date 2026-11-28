@@ -3,6 +3,8 @@
  * `starter-site/kits/starter/assets/js/search.js` in the Heine repository.
  * Sites own the copies they adapt. Foerster preserves the current fragment and
  * uses `search-page` so search does not overwrite a page's own `page` parameter.
+ * Copyright (c) 2026 Thomas Weitzel. Licensed under the MIT License; the
+ * license text is published in LICENSES/MIT.txt.
  *
  * The script consumes Heine search-index format 3. It requires `.search-form`,
  * `input[name=q]`, `.search-status`, `.search-results`, and

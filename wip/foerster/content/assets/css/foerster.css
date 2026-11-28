@@ -34,11 +34,12 @@
   --line: #d9dbd4;
   --link: #315846;
   --surface: #f2f4ee;
+  --scroll-shadow: rgba(0, 0, 0, .3);
   font-family: "Inria Sans", system-ui, sans-serif;
   font-size: 16px;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --background: #181b19; --text: #e4e8e1; --muted: #aeb8aa; --line: #454e44; --link: #b1d6b8; --surface: #252b26; }
+  :root { --background: #181b19; --text: #e4e8e1; --muted: #aeb8aa; --line: #454e44; --link: #b1d6b8; --surface: #252b26; --scroll-shadow: rgba(255, 255, 255, .3); }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--background); color: var(--text); line-height: 1.55; }
@@ -46,7 +47,7 @@ a { color: inherit; text-underline-offset: .18em; }
 .document a { text-decoration-line: underline; text-decoration-style: dotted; }
 .document a[href^="http:"], .document a[href^="https:"], .document a[href^="//"], .document a[href^="mailto:"], .document a[href^="tel:"] { text-decoration-style: solid; }
 a:hover, .search-result:hover .search-result-heading { text-decoration-thickness: .14em; }
-a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, .heine-table-scroll:focus-visible, .katex-display:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 2; padding: .4rem; background: var(--background); }
 .skip-link:focus { top: 1rem; }
 .site-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; max-width: 73rem; margin: 1.4rem auto 0 0; padding: 0 2rem; }
@@ -64,6 +65,9 @@ h1 { font-size: 1.55rem; margin: 0 0 1rem; }
 .document h3 { font-size: 1rem; }
 p { margin: .7rem 0 1rem; }
 .note-id { font-size: .8em; font-weight: 400; color: var(--muted); overflow-wrap: anywhere; }
+.note-entry { display: flex; align-items: baseline; gap: .4rem; }
+.note-entry .note-preview { min-width: 0; overflow-wrap: anywhere; }
+.note-entry .note-id { flex: none; }
 .note-preview { margin: .4rem 0; padding: .15rem .3rem; border-radius: .25rem; }
 .note-preview:hover { background: var(--surface); }
 summary { cursor: pointer; font-weight: 700; }
@@ -79,9 +83,17 @@ summary { cursor: pointer; font-weight: 700; }
 .pagination a, .pagination span { display: inline-block; padding: .2rem .55rem; border-radius: .25rem; }
 .pagination a { text-decoration-line: underline; text-decoration-style: dotted; }
 .pagination [aria-current="page"] { background: var(--surface); font-weight: 700; }
-.katex-display { max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.katex-display {
+  max-width: 100%; overflow-x: auto; overflow-y: hidden;
+  background:
+    linear-gradient(to right, var(--background) 30%, transparent) left center / 2rem 100% local no-repeat,
+    linear-gradient(to left, var(--background) 30%, transparent) right center / 2rem 100% local no-repeat,
+    linear-gradient(to right, var(--scroll-shadow), transparent) left center / .6rem 100% scroll no-repeat,
+    linear-gradient(to left, var(--scroll-shadow), transparent) right center / .6rem 100% scroll no-repeat;
+}
 pre { overflow-x: auto; padding: .8rem; background: var(--surface); }
-table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.heine-table-scroll { max-width: 100%; overflow-x: auto; }
+table { border-collapse: collapse; }
 th, td { padding: .4rem .7rem; border: 1px solid var(--line); text-align: start; }
 .search-dialog { width: min(38rem, calc(100% - 2rem)); max-height: min(80vh, 45rem); padding: 1.25rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--background); color: var(--text); }
 .search-dialog::backdrop { background: #0009; }

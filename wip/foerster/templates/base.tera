@@ -3,7 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title }} · Foerster</title>
+  {% if page.id == "index" %}<title>{{ page.title }}</title>{% else %}<title>{{ page.title }} · Foerster</title>{% endif %}
+  {% if page.description %}<meta name="description" content="{{ page.description }}">{% elif page.summary %}<meta name="description" content="{{ page.summary }}">{% endif %}
+  {% if pagination %}<link rel="canonical" href="{{ pagination.current.absolute_url }}">{% else %}<link rel="canonical" href="{{ page.absolute_url }}">{% endif %}
+  {% set notes_feed = feed(name="notes") %}
+  <link rel="alternate" type="application/atom+xml" title="{{ notes_feed.title }}" href="{{ notes_feed.url }}">
   {% set favicon = asset(id="assets/favicon.svg") %}
   <link rel="icon" href="{{ favicon.url }}" type="image/svg+xml">
   {% set style = asset(id="assets/css/foerster.css") %}
@@ -15,8 +19,10 @@
   <script src="{{ script.url }}" defer></script>
   {% set dialog_script = asset(id="assets/js/search-dialog.js") %}
   <script src="{{ dialog_script.url }}" defer></script>
+  {% set math_scroll_script = asset(id="assets/js/math-scroll.js") %}
+  <script src="{{ math_scroll_script.url }}" defer></script>
 </head>
-<body>
+<body data-math-scroll-label="{{ t(id="math-scroll") | escape }}">
   <a class="skip-link" href="#main">{{ t(id="skip-content") }}</a>
   {% set home = page(id="index") %}
   {% set index = search(name="notes") %}

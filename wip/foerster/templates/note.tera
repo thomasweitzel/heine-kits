@@ -2,7 +2,8 @@
 {% block main %}
 <article class="document">
   {% set current = page(id=page.id) %}
-  <h1>{{ page.title }} <a class="note-id" href="{{ current.url }}">[{{ page.id }}]</a></h1>
+  {% set note_id = page.dir | replace(from="notes/", to="") %}
+  <h1>{{ page.title }} <a class="note-id" href="{{ current.url }}" aria-label="{{ t(id="note-permalink", id_value=note_id) | escape }}">[{{ note_id }}]</a></h1>
   {{ markdown(content="main") }}
 </article>
 {% if page.toc and page.toc.headings %}

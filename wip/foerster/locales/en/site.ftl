@@ -1,6 +1,8 @@
 home = Home
 skip-content = Skip to content
 contents = Contents
+table-scroll = Scrollable table
+math-scroll = Scrollable equation
 search = Search notes
 search-requires-js = Search requires JavaScript.
 search-prompt = Search by title or text
@@ -19,4 +21,8 @@ search-pages = Search result pages
 notes-pagination = Note pages
 draft-marker = Draft
 notes-label = Notes
+notes-feed-title = Foerster notes
+notes-feed-subscribe = Subscribe to notes
 read-note = Read this note
+note-id-link = { $title } [{ $id_value }]
+note-permalink = Permalink for note { $id_value }

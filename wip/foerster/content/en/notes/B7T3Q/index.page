@@ -1,5 +1,6 @@
 title = "Small observations"
 summary = "A small example can reveal the shape of a larger idea."
+published = 2026-11-28T12:00:00
 
 [content]
-main = "observations.md"
+main = "index.md"
