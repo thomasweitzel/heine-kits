@@ -21,10 +21,16 @@ class Page(HTMLParser):
         self.tags = []
         self.close_labels = []
         self.feed_titles = []
+        self.in_summary = False
+        self.links_in_summaries = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         self.tags.append(tag)
+        if tag == "summary":
+            self.in_summary = True
+        if tag == "a" and self.in_summary:
+            self.links_in_summaries.append(attrs.get("href"))
         if tag == "meta" and attrs.get("name") == "description":
             self.descriptions.append(attrs.get("content"))
         if tag == "button" and "data-search-close" in attrs:
@@ -33,6 +39,10 @@ class Page(HTMLParser):
             self.feed_titles.append(attrs.get("title"))
         if tag == "a" and "note-id" in attrs.get("class", "").split():
             self.note_links.append(attrs)
+
+    def handle_endtag(self, tag):
+        if tag == "summary":
+            self.in_summary = False
 
 
 class ReferenceSiteTest(unittest.TestCase):
@@ -67,7 +77,14 @@ class ReferenceSiteTest(unittest.TestCase):
                 self.assertIn("ID &lt;example&gt; &amp; &quot;one&quot;", html)
                 self.assertEqual(page.close_labels, ['Close "search" & more'])
                 self.assertEqual(page.feed_titles, ['Notes & "ideas"'])
-                if filename != "index.html":
+                if filename == "index.html":
+                    self.assertEqual(page.links_in_summaries, [])
+                    note_link = next(
+                        link for link in page.note_links
+                        if link.get("href", "").endswith("/notes/B7T3Q/index.html")
+                    )
+                    self.assertIn('A <example> & "title"', note_link["aria-label"])
+                else:
                     self.assertEqual(page.descriptions, ['A <summary> & "description"'])
 
     def test_asset_override_requires_its_own_declaration(self):
