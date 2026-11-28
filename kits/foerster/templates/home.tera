@@ -1,0 +1,37 @@
+{% extends "kit/foerster/base.tera" %}
+{% block main %}
+<article class="document">
+  <h1>{{ page.title | escape }}</h1>
+  {{ page.content.main | markdown }}
+  <h2 id="notes">{{ t(id="foerster-notes-label") }}</h2>
+  {% for note in pagination.pages %}
+    {% if note.summary %}
+    <div class="note-entry">
+    <details class="note-preview">
+      <summary>{{ note.title | escape }}</summary>
+      <p>{{ note.summary | escape }}</p>
+      <p><a href="{{ note.url }}">{{ t(id="foerster-read-note") }} →</a></p>
+    </details>
+    {% if note.extra.note_id is defined and note.extra.note_id %}<a class="note-id" href="{{ note.url }}" aria-label="{{ t(id="foerster-note-id-link", title=note.title, id_value=note.extra.note_id) | escape }}">[{{ note.extra.note_id | escape }}]</a>{% endif %}
+    </div>
+    {% else %}
+    <p class="note-preview"><a href="{{ note.url }}">{{ note.title | escape }}</a>{% if note.extra.note_id is defined and note.extra.note_id %} <a class="note-id" href="{{ note.url }}" aria-label="{{ t(id="foerster-note-id-link", title=note.title, id_value=note.extra.note_id) | escape }}">[{{ note.extra.note_id | escape }}]</a>{% endif %}</p>
+    {% endif %}
+  {% endfor %}
+  {% if pagination.page_count > 1 %}
+  <nav class="pagination" aria-label="{{ t(id="foerster-notes-pagination") | escape }}">
+    {% for item in pagination.navigation %}
+      {% if item.kind == "gap" %}<span aria-hidden="true">…</span>
+      {% elif item.current %}<span aria-current="page">{{ item.page_number }}</span>
+      {% else %}<a href="{{ item.url }}">{{ item.page_number }}</a>{% endif %}
+    {% endfor %}
+  </nav>
+  {% endif %}
+  {% set notes_feed = feed(name="notes") %}
+  <p><a href="{{ notes_feed.url }}">{{ t(id="foerster-notes-feed-subscribe") }}</a></p>
+</article>
+<nav class="contents" aria-label="{{ t(id="foerster-contents") | escape }}">
+  <h2>{{ t(id="foerster-contents") }}</h2>
+  <ul><li><a href="#notes">{{ t(id="foerster-notes-label") }}</a></li></ul>
+</nav>
+{% endblock %}

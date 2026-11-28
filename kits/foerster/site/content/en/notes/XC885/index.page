@@ -1,0 +1,9 @@
+title = "Reading slowly"
+summary = "Questions and examples make technical reading active."
+published = 2026-11-27T12:00:00
+
+[extra]
+note_id = "XC885"
+
+[content]
+main = "index.md"

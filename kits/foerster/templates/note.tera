@@ -1,0 +1,14 @@
+{% extends "kit/foerster/base.tera" %}
+{% block main %}
+<article class="document">
+  {% set current = page(id=page.id) %}
+  <h1>{{ page.title | escape }}{% if page.extra.note_id is defined and page.extra.note_id %} <a class="note-id" href="{{ current.url }}" aria-label="{{ t(id="foerster-note-permalink", id_value=page.extra.note_id) | escape }}">[{{ page.extra.note_id | escape }}]</a>{% endif %}</h1>
+  {{ markdown(content="main") }}
+</article>
+{% if page.toc and page.toc.headings %}
+<nav class="contents" aria-label="{{ t(id="foerster-contents") | escape }}">
+  <h2>{{ t(id="foerster-contents") }}</h2>
+  <ul>{% for heading in page.toc.headings %}<li class="depth-{{ heading.depth }}"><a href="#{{ heading.fragment }}">{{ heading.text | escape }}</a></li>{% endfor %}</ul>
+</nav>
+{% endif %}
+{% endblock %}

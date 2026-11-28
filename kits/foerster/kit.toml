@@ -1,0 +1,45 @@
+name = "foerster"
+version = "0.1.0"
+heine = ">=0.14.0, <0.15.0"
+message_prefix = "foerster-"
+
+[extra]
+search_results_per_page = 10
+
+[public]
+templates = ["base.tera", "home.tera", "note.tera"]
+assets = [
+  "assets/css/foerster.css",
+  "assets/favicon.svg",
+  "assets/fonts/NOTICE.txt",
+  "assets/fonts/STIXTwoMath-Regular.woff2",
+  "assets/fonts/inria-sans-bold-italic.woff2",
+  "assets/fonts/inria-sans-bold.woff2",
+  "assets/fonts/inria-sans-italic.woff2",
+  "assets/fonts/inria-sans-regular.woff2",
+  "assets/js/math-scroll.js",
+  "assets/js/search-dialog.js",
+  "assets/js/search.js",
+  "assets/katex/NOTICE.txt",
+  "assets/katex/fonts/KaTeX_AMS-Regular.woff2",
+  "assets/katex/fonts/KaTeX_Caligraphic-Bold.woff2",
+  "assets/katex/fonts/KaTeX_Caligraphic-Regular.woff2",
+  "assets/katex/fonts/KaTeX_Fraktur-Bold.woff2",
+  "assets/katex/fonts/KaTeX_Fraktur-Regular.woff2",
+  "assets/katex/fonts/KaTeX_Main-Bold.woff2",
+  "assets/katex/fonts/KaTeX_Main-BoldItalic.woff2",
+  "assets/katex/fonts/KaTeX_Main-Italic.woff2",
+  "assets/katex/fonts/KaTeX_Main-Regular.woff2",
+  "assets/katex/fonts/KaTeX_Math-BoldItalic.woff2",
+  "assets/katex/fonts/KaTeX_Math-Italic.woff2",
+  "assets/katex/fonts/KaTeX_SansSerif-Bold.woff2",
+  "assets/katex/fonts/KaTeX_SansSerif-Italic.woff2",
+  "assets/katex/fonts/KaTeX_SansSerif-Regular.woff2",
+  "assets/katex/fonts/KaTeX_Script-Regular.woff2",
+  "assets/katex/fonts/KaTeX_Size1-Regular.woff2",
+  "assets/katex/fonts/KaTeX_Size2-Regular.woff2",
+  "assets/katex/fonts/KaTeX_Size3-Regular.woff2",
+  "assets/katex/fonts/KaTeX_Size4-Regular.woff2",
+  "assets/katex/fonts/KaTeX_Typewriter-Regular.woff2",
+  "assets/katex/katex.css",
+]

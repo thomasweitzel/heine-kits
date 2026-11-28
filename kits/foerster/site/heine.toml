@@ -1,0 +1,47 @@
+[kit]
+name = "foerster"
+version = "^0.1"
+
+[i18n]
+default_locale = "en"
+
+[i18n.locales.en]
+direction = "ltr"
+
+[site]
+base_path = "/"
+origin = "https://example.org"
+time_zone = "Europe/Berlin"
+
+[sitemap]
+
+[licensing]
+required = true
+
+[collections.notes]
+order = "title-asc"
+
+[search.notes]
+collections = ["notes"]
+path = "search/notes.json"
+
+[feeds.notes]
+collection = "notes"
+path = "atom.xml"
+title_key = "foerster-notes-feed-title"
+empty_updated = 2026-11-28T12:00:00
+empty_authors = ["Example Author"]
+
+[markdown]
+extensions = ["tables", "strikethrough", "footnotes"]
+math = "katex"
+
+[markdown.tables]
+scroll_message = "foerster-table-scroll"
+
+[markdown.highlighting]
+stylesheet = "css/highlighting.css"
+
+[markdown.highlighting.theme]
+light = "github-light-default"
+dark = "ayu-dark"
