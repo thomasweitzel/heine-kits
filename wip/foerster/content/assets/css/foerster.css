@@ -95,6 +95,24 @@ pre { overflow-x: auto; padding: .8rem; background: var(--surface); }
 .heine-table-scroll { max-width: 100%; overflow-x: auto; }
 table { border-collapse: collapse; }
 th, td { padding: .4rem .7rem; border: 1px solid var(--line); text-align: start; }
+.footnote-reference { display: inline-block; min-width: 18px; text-align: center; line-height: 0; }
+.footnote-reference a { position: relative; }
+.footnote-reference a::after {
+  content: ""; position: absolute; width: 18px; height: 18px;
+  left: 50%; top: 50%; transform: translate(-50%, -50%);
+}
+.footnote-definition {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: .6rem; margin-top: .5rem; color: var(--muted); font-size: .9rem;
+}
+.footnote-definition:nth-child(1 of .footnote-definition) { margin-top: 1.5rem; padding-top: .8rem; position: relative; }
+.footnote-definition:nth-child(1 of .footnote-definition)::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 3rem; border-top: 1px solid var(--line);
+}
+.footnote-definition-label { line-height: 1.55; }
+.footnote-definition > :not(.footnote-definition-label) { grid-column: 2; }
+.footnote-definition p { margin: 0; }
+.footnote-definition p + p { margin-top: .5rem; }
 .search-dialog { width: min(38rem, calc(100% - 2rem)); max-height: min(80vh, 45rem); padding: 1.25rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--background); color: var(--text); }
 .search-dialog::backdrop { background: #0009; }
 .search-header { display: flex; justify-content: space-between; align-items: center; }
@@ -108,9 +126,8 @@ th, td { padding: .4rem .7rem; border: 1px solid var(--line); text-align: start;
 .search-result { display: block; text-decoration: none; }
 .search-result-heading { margin: 0; font-size: 1rem; text-decoration: underline dotted; text-underline-offset: .18em; }
 .search-results p { margin: .15rem 0; color: var(--muted); font-size: .9rem; }
-@media (max-width: 52rem) {
+@media (max-width: 1000px) {
   .site-header { margin-top: 1rem; padding: 0 1rem; }
   .layout { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; padding: 0 1rem; }
-  .contents { position: static; }
-  .contents ul { margin-bottom: 0; }
+  .contents { display: none; }
 }

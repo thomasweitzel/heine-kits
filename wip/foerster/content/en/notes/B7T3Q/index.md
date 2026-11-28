@@ -3,7 +3,7 @@ an example, or a pattern worth returning to.
 
 ## A simple sum
 
-The first $n$ positive integers add up to
+The first $n$ positive integers add up to[^zero]
 
 $$1 + 2 + \cdots + n = \frac{n(n + 1)}{2}.$$
 
@@ -65,3 +65,5 @@ holds for all positive integers $n$.
 ## Keep the connection
 
 This note belongs to a larger [conversation about notebooks](page:notes/KK7GB/index).
+
+[^zero]: The formula also holds for $n = 0$ if the empty sum is defined as zero.
