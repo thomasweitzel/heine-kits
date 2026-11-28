@@ -1,9 +1,0 @@
-[pages]
-template = "note.tera"
-collections = ["notes"]
-authors = ["Thomas Weitzel"]
-
-[pages.toc]
-content = "main"
-min_level = 2
-max_level = 3
