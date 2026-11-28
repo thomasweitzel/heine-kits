@@ -82,7 +82,9 @@ JavaScript; notes remain readable without it.
 ## Math and licensing
 
 The reference site uses `math = "katex"`. Set `math = "mathml"` for native
-MathML with STIX Two Math, or `math = "off"` for a site without math syntax.
+MathML with STIX Two Math. To disable math parsing, omit the `math` setting or
+set it to `"off"`. In that mode, replace or remove the reference site's math
+expressions; otherwise, their TeX source appears as text.
 The kit distributes KaTeX CSS and WOFF2 fonts and STIX Two Math. As in the
 starter kit, pages link the KaTeX stylesheet in each mode. See Heine's
 [math guide](https://heine.rs/docs/math/) for limitations and resource details.
