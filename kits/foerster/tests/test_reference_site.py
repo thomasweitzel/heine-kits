@@ -46,6 +46,40 @@ class Page(HTMLParser):
 
 
 class ReferenceSiteTest(unittest.TestCase):
+    def test_site_template_can_extend_named_blocks(self):
+        with tempfile.TemporaryDirectory(prefix="foerster-kit-blocks-") as directory:
+            root = Path(directory)
+            (root / "kits").mkdir()
+            shutil.copytree(KIT, root / "kits/foerster", ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copytree(KIT / "site", root, dirs_exist_ok=True)
+            (root / "templates/home.tera").write_text(
+                '{% extends "kit/foerster/home.tera" %}\n'
+                '{% block head_extra %}<meta name="custom-head" content="yes">{% endblock %}\n'
+                '{% block header_extra %}<span>Custom header</span>{% endblock %}\n'
+                '{% block home_before_content %}<p>Custom introduction</p>{% endblock %}\n'
+                '{% block home_after_content %}<p>After introduction</p>{% endblock %}\n'
+                '{% block after_main %}<footer>Custom footer</footer>{% endblock %}\n',
+                encoding="utf-8",
+            )
+            (root / "templates/note.tera").write_text(
+                '{% extends "kit/foerster/note.tera" %}\n'
+                '{% block header_navigation %}<a href="/">Custom navigation</a>{% endblock %}\n'
+                '{% block note_before_content %}<p>Before note</p>{% endblock %}\n'
+                '{% block note_after_content %}<p>After note</p>{% endblock %}\n',
+                encoding="utf-8",
+            )
+            subprocess.run([HEINE, "--root", str(root)], check=True)
+            home = (root / "public/index.html").read_text(encoding="utf-8")
+            for expected in ("custom-head", "Custom header", "Custom introduction", "After introduction", "Custom footer"):
+                self.assertIn(expected, home)
+            self.assertIn("Small observations", home)
+            note = (root / "public/notes/B7T3Q/index.html").read_text(encoding="utf-8")
+            self.assertIn("Custom navigation", note)
+            self.assertIn("data-search-open", note)
+            self.assertIn("Before note", note)
+            self.assertIn("After note", note)
+            self.assertIn("A simple sum", note)
+
     def test_authored_metadata_is_html_text(self):
         with tempfile.TemporaryDirectory(prefix="foerster-kit-escaping-") as directory:
             root = Path(directory)

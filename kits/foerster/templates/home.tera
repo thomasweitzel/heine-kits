@@ -2,7 +2,9 @@
 {% block main %}
 <article class="document">
   <h1>{{ page.title | escape }}</h1>
+  {% block home_before_content %}{% endblock %}
   {{ page.content.main | markdown }}
+  {% block home_after_content %}{% endblock %}
   <h2 id="notes">{{ t(id="foerster-notes-label") }}</h2>
   {% for note in pagination.pages %}
     {% if note.summary %}

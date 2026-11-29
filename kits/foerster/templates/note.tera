@@ -3,7 +3,9 @@
 <article class="document">
   {% set current = page(id=page.id) %}
   <h1>{{ page.title | escape }}{% if page.extra.note_id is defined and page.extra.note_id %} <a class="note-id{% if page.extra.note_id | length <= 5 %} note-id-short{% endif %}" href="{{ current.url }}" aria-label="{{ t(id="foerster-note-permalink", id_value=page.extra.note_id) | escape }}">[{{ page.extra.note_id | escape }}]</a>{% endif %}</h1>
+  {% block note_before_content %}{% endblock %}
   {{ markdown(content="main") }}
+  {% block note_after_content %}{% endblock %}
 </article>
 {% if page.toc and page.toc.headings %}
 <nav class="contents" aria-label="{{ t(id="foerster-contents") | escape }}">

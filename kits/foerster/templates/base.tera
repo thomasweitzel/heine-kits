@@ -21,21 +21,26 @@
   <script src="{{ dialog_script.url }}" defer></script>
   {% set math_scroll_script = asset(id="assets/js/math-scroll.js") %}
   <script src="{{ math_scroll_script.url }}" defer></script>
+  {% block head_extra %}{% endblock %}
 </head>
 <body data-math-scroll-label="{{ t(id="foerster-math-scroll") | escape }}">
   <a class="skip-link" href="#main">{{ t(id="foerster-skip-content") }}</a>
   {% set home = page(id="index") %}
   {% set index = search(name="notes") %}
   <header class="site-header">
+    {% block header_navigation %}
     {% if page.id != "index" %}
       <a href="{{ home.url }}">‹ {{ t(id="foerster-home") }}</a>
     {% elif pagination and pagination.page_number > 1 %}
       <a href="{{ home.url }}">‹ {{ t(id="foerster-home") }}</a>
     {% endif %}
+    {% endblock %}
     <button type="button" class="search-trigger" data-search-open aria-keyshortcuts="Control+K Meta+K" hidden>{{ t(id="foerster-search") }} <kbd>Ctrl/⌘ K</kbd></button>
     <noscript><span class="search-unavailable">{{ t(id="foerster-search-requires-js") }}</span></noscript>
+    {% block header_extra %}{% endblock %}
   </header>
   <main id="main" class="layout">{% block main %}{% endblock %}</main>
+  {% block after_main %}{% endblock %}
   <dialog class="search-dialog" data-search aria-labelledby="search-title">
     <div class="search-header"><h2 id="search-title">{{ t(id="foerster-search") }}</h2><button type="button" data-search-close aria-label="{{ t(id="foerster-search-close") | escape }}">×</button></div>
     <form class="search-form" data-search-url="{{ index.url }}" data-results-per-page="{{ kit.extra.search_results_per_page }}"
