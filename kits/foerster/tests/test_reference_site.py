@@ -149,6 +149,11 @@ class ReferenceSiteTest(unittest.TestCase):
                     identified_page = Page()
                     identified_page.feed((root / "public/notes/B7T3Q/index.html").read_text(encoding="utf-8"))
                     self.assertIn("forest-alpha", identified_page.note_links[0]["aria-label"])
+                    self.assertNotIn("note-id-short", identified_page.note_links[0]["class"].split())
+                    home = Page()
+                    home.feed((root / "public/index.html").read_text(encoding="utf-8"))
+                    short_link = next(link for link in home.note_links if link["href"].endswith("/notes/KK7GB/index.html"))
+                    self.assertIn("note-id-short", short_link["class"].split())
                     if mode == "katex":
                         self.assertIn('class="katex-html"', html)
                     elif mode == "mathml":

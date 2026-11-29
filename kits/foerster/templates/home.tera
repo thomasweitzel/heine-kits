@@ -12,10 +12,10 @@
       <p>{{ note.summary | escape }}</p>
       <p><a href="{{ note.url }}">{{ t(id="foerster-read-note") }} →</a></p>
     </details>
-    {% if note.extra.note_id is defined and note.extra.note_id %}<a class="note-id" href="{{ note.url }}" aria-label="{{ t(id="foerster-note-id-link", title=note.title, id_value=note.extra.note_id) | escape }}">[{{ note.extra.note_id | escape }}]</a>{% endif %}
+    {% if note.extra.note_id is defined and note.extra.note_id %}<a class="note-id{% if note.extra.note_id | length <= 5 %} note-id-short{% endif %}" href="{{ note.url }}" aria-label="{{ t(id="foerster-note-id-link", title=note.title, id_value=note.extra.note_id) | escape }}">[{{ note.extra.note_id | escape }}]</a>{% endif %}
     </div>
     {% else %}
-    <p class="note-preview"><a href="{{ note.url }}">{{ note.title | escape }}</a>{% if note.extra.note_id is defined and note.extra.note_id %} <a class="note-id" href="{{ note.url }}" aria-label="{{ t(id="foerster-note-id-link", title=note.title, id_value=note.extra.note_id) | escape }}">[{{ note.extra.note_id | escape }}]</a>{% endif %}</p>
+    <p class="note-preview"><a href="{{ note.url }}">{{ note.title | escape }}</a>{% if note.extra.note_id is defined and note.extra.note_id %} <a class="note-id{% if note.extra.note_id | length <= 5 %} note-id-short{% endif %}" href="{{ note.url }}" aria-label="{{ t(id="foerster-note-id-link", title=note.title, id_value=note.extra.note_id) | escape }}">[{{ note.extra.note_id | escape }}]</a>{% endif %}</p>
     {% endif %}
   {% endfor %}
   {% if pagination.page_count > 1 %}

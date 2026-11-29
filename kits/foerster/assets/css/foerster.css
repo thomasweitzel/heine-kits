@@ -70,9 +70,11 @@ h1 { font-size: 1.55rem; margin: 0 0 1rem; }
 .document h3 { font-size: 1rem; }
 p { margin: .7rem 0 1rem; }
 .note-id { font-size: .8em; font-weight: 400; color: var(--muted); overflow-wrap: anywhere; }
+.note-id-short { white-space: nowrap; }
 .note-entry { display: flex; align-items: baseline; gap: .4rem; }
-.note-entry .note-preview { min-width: 0; overflow-wrap: anywhere; }
-.note-entry .note-id { flex: none; }
+.note-entry .note-preview { min-width: min(100%, 12ch); overflow-wrap: anywhere; }
+.note-entry .note-id { flex: 0 1 auto; min-width: 0; }
+.note-entry .note-id-short { flex: 0 0 auto; }
 .note-preview { margin: .4rem 0; padding: .15rem .3rem; border-radius: .25rem; }
 .note-preview:hover { background: var(--surface); }
 summary { cursor: pointer; font-weight: 700; }
