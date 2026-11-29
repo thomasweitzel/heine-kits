@@ -52,7 +52,7 @@ a { color: inherit; text-underline-offset: .18em; }
 .document a { text-decoration-line: underline; text-decoration-style: dotted; }
 .document a[href^="http:"], .document a[href^="https:"], .document a[href^="//"], .document a[href^="mailto:"], .document a[href^="tel:"] { text-decoration-style: solid; }
 a:hover, .search-result:hover .search-result-heading { text-decoration-thickness: .14em; }
-a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, .heine-table-scroll:focus-visible, .katex-display:focus-visible, .katex:has(> math[display="block"]):focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, .heine-table-scroll:focus-visible, .katex-display:focus-visible, .katex:has(> math[display="block"]):focus-visible, .document .katex > math:not([display="block"]):focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
 .skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 2; padding: .4rem; background: var(--background); }
 .skip-link:focus { top: 1rem; }
 .site-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; max-width: 73rem; margin: 1.4rem auto 0 0; padding: 0 2rem; }
@@ -90,15 +90,15 @@ summary { cursor: pointer; font-weight: 700; }
 .pagination a, .pagination span { display: inline-block; padding: .2rem .55rem; border-radius: .25rem; }
 .pagination a { text-decoration-line: underline; text-decoration-style: dotted; }
 .pagination [aria-current="page"] { background: var(--surface); font-weight: 700; }
-.katex-display, .katex:has(> math[display="block"]) {
-  display: block;
-  max-width: 100%; overflow-x: auto; overflow-y: hidden;
+.katex-display, .katex:has(> math[display="block"]), .document .katex > math:not([display="block"]) {
+  max-width: 100%; overflow-x: auto;
   background:
     linear-gradient(to right, var(--background) 30%, transparent) left center / 2rem 100% local no-repeat,
     linear-gradient(to left, var(--background) 30%, transparent) right center / 2rem 100% local no-repeat,
     linear-gradient(to right, var(--scroll-shadow), transparent) left center / .6rem 100% scroll no-repeat,
     linear-gradient(to left, var(--scroll-shadow), transparent) right center / .6rem 100% scroll no-repeat;
 }
+.katex-display, .katex:has(> math[display="block"]) { display: block; overflow-y: hidden; }
 .document .katex:has(> math) { font: inherit; }
 .document .katex > math { font-family: "STIX Two Math", math; }
 pre { overflow-x: auto; padding: .8rem; background: var(--surface); }

@@ -19,11 +19,9 @@
   <script src="{{ script.url }}" defer></script>
   {% set dialog_script = asset(id="assets/js/search-dialog.js") %}
   <script src="{{ dialog_script.url }}" defer></script>
-  {% set math_scroll_script = asset(id="assets/js/math-scroll.js") %}
-  <script src="{{ math_scroll_script.url }}" defer></script>
   {% block head_extra %}{% endblock %}
 </head>
-<body data-math-scroll-label="{{ t(id="foerster-math-scroll") | escape }}">
+<body>
   <a class="skip-link" href="#main">{{ t(id="foerster-skip-content") }}</a>
   {% set home = page(id="index") %}
   {% set index = search(name="notes") %}

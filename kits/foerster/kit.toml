@@ -17,7 +17,6 @@ assets = [
   "assets/fonts/inria-sans-bold.woff2",
   "assets/fonts/inria-sans-italic.woff2",
   "assets/fonts/inria-sans-regular.woff2",
-  "assets/js/math-scroll.js",
   "assets/js/search-dialog.js",
   "assets/js/search.js",
   "assets/katex/NOTICE.txt",

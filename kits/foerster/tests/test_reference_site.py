@@ -21,6 +21,7 @@ class Page(HTMLParser):
         self.tags = []
         self.close_labels = []
         self.feed_titles = []
+        self.scripts = []
         self.in_summary = False
         self.links_in_summaries = []
 
@@ -37,6 +38,8 @@ class Page(HTMLParser):
             self.close_labels.append(attrs.get("aria-label"))
         if tag == "link" and attrs.get("type") == "application/atom+xml":
             self.feed_titles.append(attrs.get("title"))
+        if tag == "script":
+            self.scripts.append(attrs.get("src"))
         if tag == "a" and "note-id" in attrs.get("class", "").split():
             self.note_links.append(attrs)
 
@@ -180,6 +183,10 @@ class ReferenceSiteTest(unittest.TestCase):
                     page = Page()
                     page.feed(html)
                     self.assertEqual(page.note_links, [])
+                    self.assertEqual(
+                        [Path(src).name.split(".")[0] for src in page.scripts],
+                        ["search", "search-dialog"],
+                    )
                     identified_page = Page()
                     identified_page.feed((root / "public/notes/B7T3Q/index.html").read_text(encoding="utf-8"))
                     self.assertIn("forest-alpha", identified_page.note_links[0]["aria-label"])

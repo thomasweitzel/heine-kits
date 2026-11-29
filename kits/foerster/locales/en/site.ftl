@@ -2,7 +2,6 @@ foerster-home = Home
 foerster-skip-content = Skip to content
 foerster-contents = Contents
 foerster-table-scroll = Scrollable table
-foerster-math-scroll = Scrollable equation
 foerster-search = Search notes
 foerster-search-requires-js = Search requires JavaScript.
 foerster-search-prompt = Search by title or text

@@ -115,6 +115,9 @@ The kit distributes KaTeX CSS and WOFF2 fonts and STIX Two Math. As in the
 starter kit, pages link the KaTeX stylesheet in each mode. See Heine's
 [math guide](https://heine.rs/docs/math/) for limitations and resource details.
 
+Long equations can scroll horizontally. Keyboard access to a scrollable
+equation depends on the browser's native behavior.
+
 The reference site requires licensing declarations for copied assets. When
 adding your own assets, use a suitable adjacent `.license` sidecar or a
 licensing group in `heine.toml`. Kit assets carry their own declarations. If
