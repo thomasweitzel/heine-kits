@@ -5,6 +5,8 @@ shows short notes with expandable summaries, checked links, search, an Atom
 feed, and light and dark presentation. It takes inspiration from [Jon
 Sterling's forest](https://www.jonmsterling.com/index/).
 
+<img src="screenshot.webp" alt="Foerster notebook shown in dark and light modes" width="750">
+
 The kit requires Heine 0.14.x. It is distributed in the `kits/foerster/`
 directory of this repository. Its original files use the [MIT License](LICENSE);
 the distributed fonts, KaTeX resources, and adapted search client retain their
