@@ -1,0 +1,19 @@
+{
+  "name": "zolarwind",
+  "version": "0.3.0",
+  "description": "Build support for the Zolarwind Heine kit stylesheet.",
+  "scripts": {
+    "css:build": "tailwindcss -i ./styles/tailwind.css -o ./assets/css/site.css --minify",
+    "css:watch": "tailwindcss -i ./styles/tailwind.css -o ./assets/css/site.css --watch"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "devDependencies": {
+    "@tailwindcss/cli": "4",
+    "tailwindcss": "4"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true
+  },
+  "private": true
+}

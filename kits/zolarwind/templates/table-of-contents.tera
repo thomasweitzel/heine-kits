@@ -1,0 +1,10 @@
+{% if page.toc and page.toc.headings %}
+  <nav class="table-of-contents mt-6 rounded-md border border-neutral-700 bg-neutral-900 p-4" aria-label="{{ t(id="zolarwind-toc-label") }}">
+    <p class="font-semibold">{{ t(id="zolarwind-toc-label") }}</p>
+    <ul class="text-sm text-neutral-300">
+      {% for heading in page.toc.headings %}
+        <li class="toc-level-{{ heading.level }}"><a href="#{{ heading.fragment }}">{{ heading.text }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}

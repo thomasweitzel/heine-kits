@@ -1,0 +1,6 @@
+template = "page.tera"
+title = "Terms"
+description = "Terms placeholder for the Zolarwind reference site."
+
+[content]
+main = "index.md"

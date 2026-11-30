@@ -1,0 +1,17 @@
+title = "Tail recursion with trampoline"
+description = "Node.js does not support tail call optimization, but a trampoline has the same effect."
+summary = "Node.js does not support tail call optimization, but a trampoline has the same effect."
+published = 2019-03-16T12:00:00
+authors = ["Thomas Weitzel"]
+
+[taxonomies]
+tags = ["JavaScript", "FP"]
+
+[extra]
+
+[[series]]
+id = "tail-recursion"
+position = 10
+
+[content]
+main = "index.md"

@@ -1,0 +1,19 @@
+{% extends "kit/zolarwind/base.tera" %}
+
+{% block title %}{{ data.site.name }}{% endblock %}
+
+{% block content %}
+<section class="relative max-w-7xl mx-auto mt-8 bg-primary-900 px-4 py-6 text-neutral-100 sm:px-6 lg:px-8 xl:rounded-md xl:border-2 xl:border-primary-800">
+  <h1>{{ data.site.name }}</h1>
+  <p class="mt-2">{{ t(id="zolarwind-home-description") }}</p>
+</section>
+<div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+  <ol class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+    {% for post in pagination.pages %}
+      {% set eager = loop.first %}
+      <li class="flex">{% include "kit/zolarwind/post-card.tera" %}</li>
+    {% endfor %}
+  </ol>
+  {{ <zolarwind.pagination pager={pagination} label={t(id="zolarwind-pagination-label")} /> }}
+</div>
+{% endblock %}

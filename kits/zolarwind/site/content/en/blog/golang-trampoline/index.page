@@ -1,0 +1,17 @@
+title = "Tail recursion with trampoline in Go"
+description = "Go does not support tail call optimization, so the trampoline device can be used."
+summary = "Go does not support tail call optimization, so the trampoline device can be used."
+published = 2019-07-06T12:00:00
+authors = ["Thomas Weitzel"]
+
+[taxonomies]
+tags = ["Golang", "FP"]
+
+[extra]
+
+[[series]]
+id = "tail-recursion"
+position = 20
+
+[content]
+main = "index.md"

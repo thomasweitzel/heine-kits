@@ -1,0 +1,6 @@
+template = "page.tera"
+title = "About"
+description = "About this Zolarwind reference site."
+
+[content]
+main = "index.md"

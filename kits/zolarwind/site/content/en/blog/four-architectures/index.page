@@ -1,0 +1,13 @@
+title = "Four architectures, one system"
+description = "What eleven years of running the same production software taught me about simplicity, failure, and change."
+summary = "What eleven years of running the same production software taught me about simplicity, failure, and change."
+published = 2026-02-20T12:00:00
+authors = ["Thomas Weitzel"]
+
+[taxonomies]
+tags = ["Development"]
+
+[extra]
+
+[content]
+main = "index.md"

@@ -1,0 +1,8 @@
+template = "search.tera"
+title = "Search"
+description = "Search page and search results"
+published = 2026-01-14T12:00:00
+authors = ["Thomas Weitzel"]
+
+[content]
+main = "index.md"

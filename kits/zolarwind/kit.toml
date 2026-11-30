@@ -1,0 +1,49 @@
+name = "zolarwind"
+version = "0.3.0"
+heine = ">=0.14.0, <0.15.0"
+message_prefix = "zolarwind-"
+
+[public]
+templates = [
+  "base.tera",
+  "blog-index.tera",
+  "home.tera",
+  "page.tera",
+  "post.tera",
+  "search.tera",
+  "series-index.tera",
+  "series.tera",
+  "tag.tera",
+  "tags-index.tera",
+]
+assets = [
+  "assets/css/site.css",
+  "assets/katex-builtin/katex.css",
+  "assets/katex-builtin/NOTICE.txt",
+  "assets/katex-builtin/fonts/KaTeX_AMS-Regular.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Caligraphic-Bold.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Caligraphic-Regular.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Fraktur-Bold.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Fraktur-Regular.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Main-Bold.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Main-BoldItalic.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Main-Italic.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Main-Regular.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Math-BoldItalic.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Math-Italic.woff2",
+  "assets/katex-builtin/fonts/KaTeX_SansSerif-Bold.woff2",
+  "assets/katex-builtin/fonts/KaTeX_SansSerif-Italic.woff2",
+  "assets/katex-builtin/fonts/KaTeX_SansSerif-Regular.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Script-Regular.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Size1-Regular.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Size2-Regular.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Size3-Regular.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Size4-Regular.woff2",
+  "assets/katex-builtin/fonts/KaTeX_Typewriter-Regular.woff2",
+  "assets/fonts/STIXTwoMath-Regular.woff2",
+  "assets/fonts/fira-code-regular.woff2",
+  "assets/images/default-banner.webp",
+  "assets/js/code-copy.js",
+  "assets/js/search.js",
+]
+components = ["zolarwind.pagination", "zolarwind.hippo"]

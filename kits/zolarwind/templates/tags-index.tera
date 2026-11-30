@@ -1,0 +1,14 @@
+{% extends "kit/zolarwind/base.tera" %}
+
+{% block title %}{{ t(id="zolarwind-tags-index-title") }} · {{ data.site.name }}{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+  <h1>{{ t(id="zolarwind-tags-index-title") }}</h1>
+  <ul class="mt-6 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+    {% for term in taxonomy.terms %}
+      <li><a href="{{ term.url }}">{{ term.name }}</a> ({{ term.count }})</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

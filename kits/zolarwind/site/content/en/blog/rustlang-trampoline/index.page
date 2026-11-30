@@ -1,0 +1,17 @@
+title = "Trampolines and algebraic Fibonacci in Rust"
+description = "Rust does not guarantee tail call optimization. We implement a trampoline and discover that Fibonacci is not about numbers at all."
+summary = "Rust does not guarantee tail call optimization. We implement a trampoline and discover that Fibonacci is not about numbers at all."
+published = 2026-02-23T12:00:00
+authors = ["Thomas Weitzel"]
+
+[taxonomies]
+tags = ["Rust", "FP"]
+
+[extra]
+
+[[series]]
+id = "tail-recursion"
+position = 30
+
+[content]
+main = "index.md"

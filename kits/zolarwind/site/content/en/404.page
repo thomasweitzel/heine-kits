@@ -1,0 +1,7 @@
+template = "page.tera"
+title = "Page not found"
+description = "The requested page is not available."
+sitemap = false
+
+[content]
+main = "404.md"

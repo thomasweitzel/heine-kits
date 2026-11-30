@@ -1,0 +1,11 @@
+template = "blog-index.tera"
+title = "Blog"
+description = "Notes on software, mathematics, and problem solving."
+collections = []
+
+[content]
+main = "index.md"
+
+[pagination]
+collection = "posts"
+per_page = 3

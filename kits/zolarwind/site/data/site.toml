@@ -1,0 +1,23 @@
+name = "Zolarwind"
+description = "A compact Heine kit example."
+copyright = "Copyright 2026 Thomas Weitzel"
+social = []
+
+[search]
+results_per_page = 6
+
+[[navigation]]
+page = "pages/about/index"
+message = "zolarwind-navigation-about"
+
+[[navigation]]
+page = "pages/search/index"
+message = "zolarwind-navigation-search"
+
+[[footer]]
+page = "pages/privacy/index"
+message = "zolarwind-footer-privacy"
+
+[[footer]]
+page = "pages/terms/index"
+message = "zolarwind-footer-terms"

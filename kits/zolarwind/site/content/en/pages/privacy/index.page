@@ -1,0 +1,11 @@
+template = "page.tera"
+title = "Privacy"
+description = "Privacy placeholder for the Zolarwind reference site."
+
+[content]
+main = "index.md"
+
+[toc]
+content = "main"
+min_level = 2
+max_level = 2

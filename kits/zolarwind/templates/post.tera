@@ -1,0 +1,70 @@
+{% extends "kit/zolarwind/base.tera" %}
+
+{% block title %}{{ page.title }} · {{ data.site.name }}{% endblock %}
+
+{% block content %}
+{% if page.extra.image is defined and page.extra.image %}
+  {% set banner_url = page.extra.image | latest %}
+{% else %}
+  {% set banner = asset(id="assets/images/default-banner.webp") %}
+  {% set banner_url = banner.url %}
+{% endif %}
+<div class="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8">
+  <article
+    class="prose"
+    data-code-copy="{{ t(id="zolarwind-code-copy") }}"
+    data-code-copied="{{ t(id="zolarwind-code-copied") }}"
+    data-code-copy-failed="{{ t(id="zolarwind-code-copy-failed") }}"
+  >
+    <img class="post-banner-image block h-48 w-full rounded-md border border-neutral-700 object-cover" src="{{ banner_url }}" alt="{{ page.title }}" fetchpriority="high" loading="eager">
+    <h1>{{ page.title }}</h1>
+    <div class="flex flex-wrap items-center">
+      <span class="mr-2 text-sm">
+        <time datetime="{{ page.published }}">{{ format_date(value=page.published, style="long") }}</time>
+        {% if page.updated %} · {{ t(id="zolarwind-post-updated") }} <time datetime="{{ page.updated }}">{{ format_date(value=page.updated, style="long") }}</time>{% endif %}
+        · {{ t(id="zolarwind-word-count", words=page.markdown.main.word_count) }}
+        {% if page.markdown.main.reading_time %} · {{ t(id="zolarwind-reading-time", minutes=page.markdown.main.reading_time) }}{% endif %}
+      </span>
+      {% if page.taxonomies.tags %}
+        <ul class="tags-list flex flex-wrap gap-2">
+          {% for tag in page.taxonomies.tags %}
+            <li><a class="badge badge-primary" href="{{ tag.url }}">{{ tag.name }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+    {% include "kit/zolarwind/table-of-contents.tera" %}
+    {{ markdown(content="main") }}
+    {% for membership in page.series %}
+      <nav class="mt-8 rounded-md border border-neutral-700 p-3" aria-label="{{ t(id="zolarwind-series-navigation-label") }}: {{ membership.title }}">
+        <div class="flex flex-wrap items-baseline gap-x-2 text-sm leading-5 text-neutral-400">
+          <p>{{ t(id="zolarwind-series-label") }} <a class="font-semibold" href="{{ membership.relative_url }}">{{ membership.title }}</a></p>
+          <p>{{ t(id="zolarwind-series-part", number=membership.number, total=membership.total) }}</p>
+        </div>
+        <p class="mt-0.5 font-semibold leading-5">{{ page.title }}</p>
+        {% if membership.previous or membership.next %}
+          <div class="mt-3 grid grid-cols-2 gap-4 border-t border-neutral-700 pt-3">
+            {% if membership.previous %}
+              <a class="min-w-0" href="{{ membership.previous.relative_url }}">
+                <span class="block text-sm text-neutral-400">{{ t(id="zolarwind-series-previous") }}</span>
+                <span class="mt-1 flex items-start gap-1"><span class="series-navigation-arrow inline-block" aria-hidden="true">←</span><span class="min-w-0 break-words">{{ membership.previous.title }}</span></span>
+              </a>
+            {% endif %}
+            {% if membership.next %}
+              <a class="col-start-2 min-w-0 text-end" href="{{ membership.next.relative_url }}">
+                <span class="block text-sm text-neutral-400">{{ t(id="zolarwind-series-next") }}</span>
+                <span class="mt-1 flex items-start justify-end gap-1"><span class="min-w-0 break-words">{{ membership.next.title }}</span><span class="series-navigation-arrow inline-block" aria-hidden="true">→</span></span>
+              </a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </nav>
+    {% endfor %}
+  </article>
+</div>
+{% block post_after_article %}{% endblock %}
+{% block post_scripts %}
+{% set code_copy = asset(id="assets/js/code-copy.js") %}
+<script defer src="{{ code_copy.url }}"{% if code_copy.integrity %} integrity="{{ code_copy.integrity }}" crossorigin="anonymous"{% endif %}></script>
+{% endblock %}
+{% endblock %}

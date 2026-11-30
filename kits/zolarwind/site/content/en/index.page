@@ -1,0 +1,7 @@
+template = "home.tera"
+title = "Zolarwind"
+description = "A compact Heine kit example."
+
+[pagination]
+collection = "posts"
+per_page = 3

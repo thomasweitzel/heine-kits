@@ -1,0 +1,6 @@
+title = "Blog"
+
+[pages]
+template = "post.tera"
+collections = ["posts"]
+authors = ["Thomas Weitzel"]

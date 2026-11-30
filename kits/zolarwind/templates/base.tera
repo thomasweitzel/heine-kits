@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="{{ locale.code }}" dir="{{ locale.direction }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="Heine">
+    <title>{% block title %}{{ data.site.name }}{% endblock %}</title>
+    {% if page and page.description %}
+      <meta name="description" content="{{ page.description }}">
+    {% endif %}
+    {% set posts_feed = feed(name="posts") %}
+    <link rel="alternate" type="application/atom+xml" href="{{ posts_feed.url }}" title="{{ posts_feed.title }}">
+    {% if pagination %}
+      <link rel="canonical" href="{{ pagination.current.absolute_url }}">
+    {% elif taxonomy %}
+      <link rel="canonical" href="{{ taxonomy.absolute_url }}">
+    {% elif series %}
+      <link rel="canonical" href="{{ series.absolute_url }}">
+    {% elif page %}
+      <link rel="canonical" href="{{ page.absolute_url }}">
+    {% endif %}
+    {% set katex_css = asset(id="assets/katex-builtin/katex.css") %}
+    <link rel="stylesheet" href="{{ katex_css.url }}"{% if katex_css.integrity %} integrity="{{ katex_css.integrity }}" crossorigin="anonymous"{% endif %}>
+    {% set styles = asset(id="assets/css/site.css") %}
+    <link rel="stylesheet" href="{{ styles.url }}"{% if styles.integrity %} integrity="{{ styles.integrity }}" crossorigin="anonymous"{% endif %}>
+    <link rel="stylesheet" href="{{ highlight_css() }}">
+    {% if data.site.favicon is defined %}
+      {% if data.site.favicon.svg is defined and data.site.favicon.svg %}
+        <link rel="icon" href="{{ data.site.favicon.svg }}" type="image/svg+xml">
+      {% endif %}
+      {% if data.site.favicon.ico is defined and data.site.favicon.ico %}
+        <link rel="alternate icon" href="{{ data.site.favicon.ico }}" sizes="any">
+      {% endif %}
+    {% endif %}
+    {% block head_extra %}{% endblock %}
+  </head>
+  <body>
+    {% if page %}{% set current_page = page.id %}{% else %}{% set current_page = "" %}{% endif %}
+    <header class="sticky top-0 z-10 w-full">
+      <div class="bg-neutral-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex h-16 items-center justify-between border-b border-neutral-700">
+            <div class="flex items-center">
+              {% set home = page(id="index") %}
+              <a href="{{ home.url }}" aria-label="{{ t(id="zolarwind-navigation-home") }}" class="h-8 w-8 text-neutral-200 hover:text-neutral-50">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12 12 3l9 9M5 10v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V10M9 21v-5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <nav class="ms-8 hidden items-center space-x-2 md:flex" aria-label="{{ t(id="zolarwind-navigation-label") }}">
+                {% include "kit/zolarwind/navigation-items.tera" %}
+                {% set search = page(id="pages/search/index") %}
+                <a class="flex items-center justify-center rounded-full p-2 text-neutral-200 hover:bg-neutral-700 hover:text-neutral-50" href="{{ search.url }}" aria-label="{{ t(id="zolarwind-navigation-search") }}" title="{{ t(id="zolarwind-navigation-search") }}"><svg class="h-5 w-5" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </nav>
+            </div>
+            <div class="flex items-center gap-1 md:hidden">
+              {% set search = page(id="pages/search/index") %}
+              <a class="inline-flex items-center justify-center rounded-md p-2 text-neutral-200 hover:bg-neutral-700 hover:text-neutral-50" href="{{ search.url }}" aria-label="{{ t(id="zolarwind-navigation-search") }}" title="{{ t(id="zolarwind-navigation-search") }}"><svg class="h-6 w-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              <details class="site-menu relative">
+                <summary class="cursor-pointer rounded-md p-2 text-neutral-200 hover:bg-neutral-700 hover:text-neutral-50" aria-label="{{ t(id="zolarwind-navigation-menu") }}">
+                  <svg class="menu-icon-open h-6 w-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+                  <svg class="menu-icon-close h-6 w-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
+                </summary>
+                <nav class="absolute end-0 top-full z-10 mt-1 grid min-w-48 rounded-md bg-neutral-950 p-2 shadow-lg" aria-label="{{ t(id="zolarwind-navigation-label") }}">
+                  {% include "kit/zolarwind/navigation-items.tera" %}
+                </nav>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
+    <footer>
+      {% set posts_feed = feed(name="posts") %}
+      <nav class="mt-4 flex justify-center space-x-8" aria-label="{{ t(id="zolarwind-social-navigation-label") }}">
+        {% set social_id = "atom" %}
+        <a class="text-neutral-500 hover:text-neutral-400" href="{{ posts_feed.url }}" aria-label="{{ t(id="zolarwind-social-atom") }}" title="{{ t(id="zolarwind-social-atom") }}">{% include "kit/zolarwind/social-icon.tera" %}<span class="sr-only">{{ t(id="zolarwind-social-atom") }}</span></a>
+        {% for item in data.site.social %}
+          {% set social_id = item.id %}
+          <a class="text-neutral-500 hover:text-neutral-400" href="{{ item.url }}" aria-label="{{ t(id=item.message) }}" title="{{ t(id=item.message) }}"{% if item.rel is defined and item.rel %} rel="{{ item.rel }}"{% endif %}>{% include "kit/zolarwind/social-icon.tera" %}<span class="sr-only">{{ t(id=item.message) }}</span></a>
+        {% endfor %}
+      </nav>
+      <div class="max-w-7xl mx-auto px-4 py-4 text-center sm:px-6 lg:px-8">
+        <nav class="text-base leading-6" aria-label="{{ t(id="zolarwind-footer-navigation-label") }}">
+        {% for item in data.site.footer %}
+          {% if page_exists(id=item.page) %}
+            {% set target = page(id=item.page) %}
+            {% if not loop.first %} · {% endif %}<a href="{{ target.url }}">{{ t(id=item.message) }}</a>
+          {% endif %}
+        {% endfor %}
+        </nav>
+        <p class="mt-4 text-base leading-6 text-neutral-400">{{ data.site.copyright }}</p>
+      </div>
+    </footer>
+  </body>
+</html>

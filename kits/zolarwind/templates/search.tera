@@ -1,0 +1,42 @@
+{% extends "kit/zolarwind/base.tera" %}
+
+{% block title %}{{ page.title }} · {{ data.site.name }}{% endblock %}
+
+{% block content %}
+{% set index = search(name="site") %}
+<article class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+  <h1>{{ page.title }}</h1>
+  <form
+    class="search-form mt-6"
+    data-search-url="{{ index.url }}"
+    data-results-per-page="{{ data.site.search.results_per_page }}"
+    data-context-before="80"
+    data-context-after="160"
+    data-context-before-max="100"
+    data-context-after-max="200"
+    data-draft-marker="{{ t(id="zolarwind-draft-marker") }}"
+    data-loading="{{ t(id="zolarwind-search-loading") }}"
+    data-results-zero="{{ t(id="zolarwind-search-results-count", attribute="zero", count="__count__") }}"
+    data-results-one="{{ t(id="zolarwind-search-results-count", attribute="one", count="__count__") }}"
+    data-results-two="{{ t(id="zolarwind-search-results-count", attribute="two", count="__count__") }}"
+    data-results-few="{{ t(id="zolarwind-search-results-count", attribute="few", count="__count__") }}"
+    data-results-many="{{ t(id="zolarwind-search-results-count", attribute="many", count="__count__") }}"
+    data-results-other="{{ t(id="zolarwind-search-results-count", attribute="other", count="__count__") }}"
+    data-no-results="{{ t(id="zolarwind-search-no-results") }}"
+    data-failure="{{ t(id="zolarwind-search-failure") }}">
+    <label class="sr-only" for="search-query">{{ t(id="zolarwind-search-label") }}</label>
+    <div class="relative">
+      <input class="w-full rounded-md border border-neutral-700 bg-neutral-900 px-4 py-3 pe-10 text-neutral-200 placeholder-neutral-500 focus:ring-2 focus:ring-primary-300" id="search-query" name="q" type="search" dir="auto" placeholder="{{ t(id="zolarwind-search-placeholder") }}" autocomplete="off">
+      <button class="search-clear absolute inset-y-0 end-0 flex items-center px-3 text-neutral-500 hover:text-neutral-300" type="button" aria-label="{{ t(id="zolarwind-search-clear") }}" hidden>
+        <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </form>
+  <p class="search-status mt-4 text-sm text-neutral-400" role="status" aria-live="polite"></p>
+  <ol class="search-results mt-6 grid grid-cols-1 gap-4"></ol>
+  <nav class="pagination search-pagination mt-6 flex flex-wrap gap-2" aria-label="{{ t(id="zolarwind-search-pagination-label") }}" hidden></nav>
+  <noscript><p>{{ t(id="zolarwind-search-javascript-required") }}</p></noscript>
+</article>
+{% set script = asset(id="assets/js/search.js") %}
+<script src="{{ script.url }}"{% if script.integrity %} integrity="{{ script.integrity }}" crossorigin="anonymous"{% endif %} defer></script>
+{% endblock %}

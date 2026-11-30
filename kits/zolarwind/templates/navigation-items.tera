@@ -1,0 +1,10 @@
+{% for item in data.site.navigation %}
+  {% if item.page != "pages/search/index" and page_exists(id=item.page) %}
+    {% set target = page(id=item.page) %}
+    {% if current_page == item.page %}
+      <span class="rounded-md bg-neutral-800 px-3 py-2 font-medium text-neutral-200" aria-current="page">{{ t(id=item.message) }}</span>
+    {% else %}
+      <a class="rounded-md px-3 py-2 font-medium text-neutral-200 hover:bg-neutral-700 hover:text-neutral-50" href="{{ target.url }}">{{ t(id=item.message) }}</a>
+    {% endif %}
+  {% endif %}
+{% endfor %}

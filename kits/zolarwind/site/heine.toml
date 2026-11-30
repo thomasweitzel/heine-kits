@@ -1,0 +1,67 @@
+[i18n]
+default_locale = "en"
+
+[i18n.locales.en]
+direction = "ltr"
+
+[reading_time.words_per_minute]
+en = 236
+
+[site]
+base_path = "/"
+origin = "https://example.com"
+time_zone = "Europe/Berlin"
+
+[build]
+output_dir = "public"
+
+[kit]
+name = "zolarwind"
+version = "^0.3.0"
+
+[collections.posts]
+order = "published-desc"
+
+[taxonomies.tags]
+collection = "posts"
+path = "tags"
+index_template = "tags-index.tera"
+term_template = "tag.tera"
+per_page = 6
+
+[series]
+path = "series"
+index_template = "series-index.tera"
+listing_template = "series.tera"
+index_title_key = "zolarwind-series-index-title"
+per_page = 6
+
+[series.definitions.tail-recursion]
+title_key = "series-tail-recursion-title"
+
+[search.site]
+collections = ["posts"]
+path = "search/site.json"
+
+[feeds.posts]
+collection = "posts"
+path = "atom.xml"
+title_key = "posts-feed-title"
+limit = 20
+
+[sitemap]
+
+[markdown]
+extensions = ["tables", "strikethrough", "task_lists", "footnotes"]
+math = "katex"
+
+[markdown.tables]
+scroll_message = "zolarwind-table-scroll"
+
+[markdown.highlighting]
+stylesheet = "css/highlighting.css"
+missing_language = "plain"
+
+[markdown.highlighting.theme]
+light = "github-light-default"
+dark = "ayu-dark"

@@ -1,0 +1,13 @@
+title = "Static lifetimes and factories"
+description = "Some Rust values, particularly string literals, persist beyond their variable's scope, and how this behavior enables factory-like patterns."
+summary = "Some Rust values, particularly string literals, persist beyond their variable's scope, and how this behavior enables factory-like patterns."
+published = 2025-06-25T12:00:00
+authors = ["Thomas Weitzel"]
+
+[taxonomies]
+tags = ["Rust"]
+
+[extra]
+
+[content]
+main = "index.md"
