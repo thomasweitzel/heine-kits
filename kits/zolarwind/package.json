@@ -1,6 +1,6 @@
 {
   "name": "zolarwind",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Build support for the Zolarwind Heine kit stylesheet.",
   "scripts": {
     "css:build": "tailwindcss -i ./styles/tailwind.css -o ./assets/css/site.css --minify",

@@ -56,9 +56,8 @@ templates: native MathML uses STIX Two Math, while KaTeX uses its bundled
 stylesheet and WOFF2 fonts. The base template links the KaTeX stylesheet in
 both modes because Heine does not expose the selected mode to templates.
 
-The built-in renderer tracks KaTeX 0.18.5. The kit's matching stylesheet and
-fonts live under `assets/katex-builtin/`; its stylesheet retains only WOFF2
-font sources. Update those files together when the renderer version changes.
+The kit's KaTeX 0.19.1 stylesheet and matching fonts live under
+`assets/katex-builtin/`; the stylesheet retains only WOFF2 font sources.
 They have their own license declarations. The [Heine math guide](https://heine.rs/docs/math/)
 describes supported input and renderer limits.
 
