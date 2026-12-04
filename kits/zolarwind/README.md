@@ -1,7 +1,8 @@
 # Zolarwind
 
 Zolarwind is a Heine kit descended from the former Zola theme. It is not a
-Zola theme and is not compatible with Zola.
+Zola theme and is not compatible with Zola. It requires Heine 0.14.2 or later
+in the 0.14 series.
 
 <img src="screenshot.webp" alt="Zolarwind reference site shown in dark and light modes" width="750">
 
@@ -53,8 +54,9 @@ site data, legal pages, and origin before you publish it.
 The reference site uses `math = "katex"` in `heine.toml`. Change it to
 `math = "mathml"` to use native browser rendering. Both modes work with the kit's
 templates: native MathML uses STIX Two Math, while KaTeX uses its bundled
-stylesheet and WOFF2 fonts. The base template links the KaTeX stylesheet in
-both modes because Heine does not expose the selected mode to templates.
+stylesheet and WOFF2 fonts. The supplied templates link the KaTeX stylesheet
+when their `main` Markdown input contains KaTeX math. If you add math through
+another input, template block, or renderer, link any resources it needs.
 
 The kit's KaTeX 0.19.1 stylesheet and matching fonts live under
 `assets/katex-builtin/`; the stylesheet retains only WOFF2 font sources.

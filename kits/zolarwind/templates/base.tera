@@ -19,8 +19,10 @@
     {% elif page %}
       <link rel="canonical" href="{{ page.absolute_url }}">
     {% endif %}
-    {% set katex_css = asset(id="assets/katex-builtin/katex.css") %}
-    <link rel="stylesheet" href="{{ katex_css.url }}"{% if katex_css.integrity %} integrity="{{ katex_css.integrity }}" crossorigin="anonymous"{% endif %}>
+    {% if page and page.markdown.main is defined and page.markdown.main.math.mode == "katex" and page.markdown.main.math.present %}
+      {% set katex_css = asset(id="assets/katex-builtin/katex.css") %}
+      <link rel="stylesheet" href="{{ katex_css.url }}"{% if katex_css.integrity %} integrity="{{ katex_css.integrity }}" crossorigin="anonymous"{% endif %}>
+    {% endif %}
     {% set styles = asset(id="assets/css/site.css") %}
     <link rel="stylesheet" href="{{ styles.url }}"{% if styles.integrity %} integrity="{{ styles.integrity }}" crossorigin="anonymous"{% endif %}>
     <link rel="stylesheet" href="{{ highlight_css() }}">

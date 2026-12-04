@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the kit reference site in both supported math modes."""
+"""Build the kit reference site with each built-in math setting."""
 
 import os
 from html.parser import HTMLParser
@@ -48,7 +48,7 @@ class MathElements(HTMLParser):
 
 
 class MathPresentationTest(unittest.TestCase):
-    def test_both_modes_use_the_kit_assets(self):
+    def test_math_modes_use_the_appropriate_kit_assets(self):
         with tempfile.TemporaryDirectory(prefix="zolarwind-math-") as directory:
             root = Path(directory)
             shutil.copytree(KIT / "site", root, dirs_exist_ok=True)
@@ -64,7 +64,7 @@ class MathPresentationTest(unittest.TestCase):
             with source.open("a", encoding="utf-8") as article:
                 article.write("\nInline math: $x + y$.\n")
 
-            for mode in ("katex", "mathml"):
+            for mode in ("katex", "mathml", "tex", "off"):
                 with self.subTest(mode=mode):
                     config.write_text(
                         initial.replace('math = "katex"', f'math = "{mode}"'),
@@ -75,8 +75,10 @@ class MathPresentationTest(unittest.TestCase):
                     page = (output / "blog/tail-recursion-with-trampoline/index.html").read_text(
                         encoding="utf-8"
                     )
-                    self.assertIn('href="/assets/katex-builtin/katex.css"', page)
-                    self.assertIn("<math ", page)
+                    self.assertEqual('href="/assets/katex-builtin/katex.css"' in page, mode == "katex")
+                    home = (output / "index.html").read_text(encoding="utf-8")
+                    self.assertNotIn('href="/assets/katex-builtin/katex.css"', home)
+                    self.assertEqual("<math " in page, mode in ("katex", "mathml"))
                     self.assertEqual("katex-html" in page, mode == "katex")
                     if mode == "mathml":
                         elements = MathElements()
@@ -105,6 +107,16 @@ class MathPresentationTest(unittest.TestCase):
                     about = (output / "pages/about/index.html").read_text(encoding="utf-8")
                     self.assertIn('/assets/katex-builtin/NOTICE.txt', about)
                     self.assertTrue((output / "LICENSES/OFL-1.1.txt").is_file())
+
+            config.write_text(initial, encoding="utf-8")
+            declaration = root / "content/en/blog/tail-recursion-with-trampoline/index.page"
+            with declaration.open("a", encoding="utf-8") as page_file:
+                page_file.write('\n[markdown.math]\nmain = "mathml"\n')
+            subprocess.run([HEINE, "--root", str(root)], check=True)
+            page = (root / "public/blog/tail-recursion-with-trampoline/index.html").read_text(encoding="utf-8")
+            self.assertIn("<math ", page)
+            self.assertNotIn("katex-html", page)
+            self.assertNotIn('href="/assets/katex-builtin/katex.css"', page)
 
 
 if __name__ == "__main__":
