@@ -175,11 +175,14 @@ class ReferenceSiteTest(unittest.TestCase):
             )
             config = root / "heine.toml"
             original = config.read_text(encoding="utf-8")
-            for mode in ("katex", "mathml", "off"):
+            for mode in ("katex", "mathml", "tex", "off"):
                 with self.subTest(math=mode):
                     config.write_text(original.replace('math = "katex"', f'math = "{mode}"'), encoding="utf-8")
                     subprocess.run([HEINE, "--root", str(root)], check=True)
                     html = (root / "public/notes/a-descriptive-path/index.html").read_text(encoding="utf-8")
+                    self.assertEqual('/assets/katex/katex.css' in html, mode == "katex")
+                    home_html = (root / "public/index.html").read_text(encoding="utf-8")
+                    self.assertNotIn('/assets/katex/katex.css', home_html)
                     page = Page()
                     page.feed(html)
                     self.assertEqual(page.note_links, [])
@@ -192,7 +195,7 @@ class ReferenceSiteTest(unittest.TestCase):
                     self.assertIn("forest-alpha", identified_page.note_links[0]["aria-label"])
                     self.assertNotIn("note-id-short", identified_page.note_links[0]["class"].split())
                     home = Page()
-                    home.feed((root / "public/index.html").read_text(encoding="utf-8"))
+                    home.feed(home_html)
                     short_link = next(link for link in home.note_links if link["href"].endswith("/notes/KK7GB/index.html"))
                     self.assertIn("note-id-short", short_link["class"].split())
                     if mode == "katex":
@@ -202,6 +205,20 @@ class ReferenceSiteTest(unittest.TestCase):
                         self.assertNotIn('class="katex-html"', html)
                     else:
                         self.assertIn("$x + 1$", html)
+
+            config.write_text(original.replace('math = "katex"', 'math = "off"'), encoding="utf-8")
+            home_page = root / "content/en/index.page"
+            with home_page.open("a", encoding="utf-8") as page_file:
+                page_file.write('\n[markdown.math]\nmain = "katex"\n')
+            with (root / "content/en/index.md").open("a", encoding="utf-8") as content:
+                content.write("\nHome formula: $x + 1$.\n")
+            subprocess.run([HEINE, "--root", str(root)], check=True)
+            home_html = (root / "public/index.html").read_text(encoding="utf-8")
+            self.assertIn('/assets/katex/katex.css', home_html)
+            self.assertIn('class="katex-html"', home_html)
+            note_html = (root / "public/notes/a-descriptive-path/index.html").read_text(encoding="utf-8")
+            self.assertNotIn('/assets/katex/katex.css', note_html)
+            self.assertIn('$x + 1$', note_html)
 
     def test_additional_locale_can_use_default_messages(self):
         with tempfile.TemporaryDirectory(prefix="foerster-kit-locale-") as directory:

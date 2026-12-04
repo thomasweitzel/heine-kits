@@ -7,8 +7,8 @@ Sterling's forest](https://www.jonmsterling.com/index/).
 
 <img src="screenshot.webp" alt="Foerster notebook shown in dark and light modes" width="750">
 
-The kit requires Heine 0.14.x. It is distributed in the `kits/foerster/`
-directory of this repository. Its original files use the [MIT License](LICENSE);
+The kit requires Heine 0.14.2 or later in the 0.14 series. It is distributed
+in the `kits/foerster/` directory of this repository. Its original files use the [MIT License](LICENSE);
 the distributed fonts, KaTeX resources, and adapted search client retain their
 own notices and licensing declarations.
 
@@ -114,8 +114,10 @@ MathML with STIX Two Math. To disable math parsing, omit the `math` setting or
 set it to `"off"`. In that mode, replace or remove the reference site's math
 expressions; otherwise, their TeX source appears as text.
 The kit distributes KaTeX 0.19.1 CSS and matching WOFF2 fonts, plus STIX Two
-Math. As in the starter kit, pages link the KaTeX stylesheet in each mode. See
-Heine's [math guide](https://heine.rs/docs/math/) for limitations and resources.
+Math. The supplied templates link the KaTeX stylesheet when their `main`
+Markdown input contains KaTeX math. If you add math through another input,
+template block, or renderer, link any resources it needs. See Heine's
+[math guide](https://heine.rs/docs/math/) for per-input modes and limitations.
 
 Long equations can scroll horizontally. Keyboard access to a scrollable
 equation depends on the browser's native behavior.

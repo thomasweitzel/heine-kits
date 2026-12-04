@@ -12,8 +12,10 @@
   <link rel="icon" href="{{ favicon.url }}" type="image/svg+xml">
   {% set style = asset(id="assets/css/foerster.css") %}
   <link rel="stylesheet" href="{{ style.url }}">
-  {% set katex = asset(id="assets/katex/katex.css") %}
-  <link rel="stylesheet" href="{{ katex.url }}">
+  {% if page.markdown.main is defined and page.markdown.main.math.mode == "katex" and page.markdown.main.math.present %}
+    {% set katex = asset(id="assets/katex/katex.css") %}
+    <link rel="stylesheet" href="{{ katex.url }}">
+  {% endif %}
   <link rel="stylesheet" href="{{ highlight_css() }}">
   {% set script = asset(id="assets/js/search.js") %}
   <script src="{{ script.url }}" defer></script>

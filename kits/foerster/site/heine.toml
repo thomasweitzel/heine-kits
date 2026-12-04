@@ -1,6 +1,6 @@
 [kit]
 name = "foerster"
-version = "^0.1"
+version = "^0.1.2"
 
 [i18n]
 default_locale = "en"
