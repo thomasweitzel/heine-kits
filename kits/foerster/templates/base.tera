@@ -30,9 +30,9 @@
   <header class="site-header">
     {% block header_navigation %}
     {% if page.id != "index" %}
-      <a href="{{ home.url }}">‹ {{ t(id="foerster-home") }}</a>
+      <a href="{{ home.url }}"><span class="direction-arrow" dir="ltr" aria-hidden="true">‹</span> {{ t(id="foerster-home") }}</a>
     {% elif pagination and pagination.page_number > 1 %}
-      <a href="{{ home.url }}">‹ {{ t(id="foerster-home") }}</a>
+      <a href="{{ home.url }}"><span class="direction-arrow" dir="ltr" aria-hidden="true">‹</span> {{ t(id="foerster-home") }}</a>
     {% endif %}
     {% endblock %}
     <button type="button" class="search-trigger" data-search-open aria-keyshortcuts="Control+K Meta+K" hidden>{{ t(id="foerster-search") }} <kbd>Ctrl/⌘ K</kbd></button>
