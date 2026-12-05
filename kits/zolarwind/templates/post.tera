@@ -19,7 +19,7 @@
     <img class="post-banner-image block h-48 w-full rounded-md border border-neutral-700 object-cover" src="{{ banner_url }}" alt="{{ page.title }}" fetchpriority="high" loading="eager">
     <h1>{{ page.title }}</h1>
     <div class="flex flex-wrap items-center">
-      <span class="mr-2 text-sm">
+      <span class="me-2 text-sm">
         <time datetime="{{ page.published }}">{{ format_date(value=page.published, style="long") }}</time>
         {% if page.updated %} · {{ t(id="zolarwind-post-updated") }} <time datetime="{{ page.updated }}">{{ format_date(value=page.updated, style="long") }}</time>{% endif %}
         · {{ t(id="zolarwind-word-count", words=page.markdown.main.word_count) }}

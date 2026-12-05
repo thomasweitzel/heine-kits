@@ -69,6 +69,13 @@ The copied root templates are deliberate adapters for Zolarwind's public
 templates. Extend a public template when the site needs a local presentation
 change. Keep site-specific integrations in root-owned templates and assets.
 
+Fenced code blocks use a left-to-right base direction. To change the default,
+load a site stylesheet after the kit stylesheet and override
+`.prose pre:not([dir])`, including `direction` and `text-align`. For an
+individual right-to-left block, use trusted HTML such as
+`<pre dir="rtl"><code>...</code></pre>`; HTML code content must be escaped and
+does not receive fenced-code highlighting.
+
 The kit's `assets/js/search.js` was copied from the Heine starter kit. When
 updating it, review changes to Heine's
 `starter-site/kits/starter/assets/js/search.js` and check them against

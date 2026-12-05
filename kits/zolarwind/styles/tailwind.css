@@ -255,12 +255,12 @@ html[dir="rtl"] .series-navigation-arrow {
         @apply rounded-sm border border-neutral-600 bg-neutral-700 px-1 py-px font-mono;
         -webkit-box-decoration-break: clone;
         box-decoration-break: clone;
-        direction: ltr;
         font-size: 0.85em;
-        text-align: left;
     }
     .prose pre {
         @apply block my-4 p-4 rounded-md font-mono text-sm shadow-md overflow-x-auto;
+    }
+    .prose pre:not([dir]) {
         direction: ltr;
         text-align: left;
     }
@@ -291,7 +291,7 @@ html[dir="rtl"] .series-navigation-arrow {
         height: 2.5rem;
         justify-content: center;
         position: absolute;
-        right: 0.5rem;
+        inset-inline-end: 0.5rem;
         top: 0.5rem;
         width: 2.5rem;
     }
